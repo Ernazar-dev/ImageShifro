@@ -32,7 +32,9 @@
         "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
-        "android.permission.ACCESS_MEDIA_LOCATION"
+        "android.permission.ACCESS_MEDIA_LOCATION",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "web": {
@@ -55,11 +57,11 @@
         }
       ]
     ],
+    "owner": "kolyabrat",
     "extra": {
       "eas": {
-        "projectId": "c2a5477d-554f-4b73-8282-8aa5a481836a"
+        "projectId": "18557611-1283-4b7b-bf02-8021d3f496cd"
       }
-    },
-    "owner": "kolyabrat"
+    }
   }
 }
