@@ -13,9 +13,12 @@ export const StorageService = {
     }
   },
 
-  // --- MediaLibrary ruxsatini so'rash (faqat rasmlar uchun) ---
+  // --- MediaLibrary ruxsatini so'rash (FAQAT rasm uchun, audio emas) ---
   requestPermission: async () => {
-    const { status } = await MediaLibrary.requestPermissionsAsync(false); // false = faqat rasm, audio emas
+    // writeOnly: true — faqat yozish ruxsati, audio/video talab qilmaydi
+    const { status } = await MediaLibrary.requestPermissionsAsync(false, [
+      "photo",
+    ]);
     if (status !== "granted") {
       throw new Error(
         "Galereya ruxsati berilmadi. Sozlamalardan ruxsat bering.",
@@ -55,7 +58,6 @@ export const StorageService = {
   getAll: async () => {
     await StorageService.init();
     const files = await FileSystem.readDirectoryAsync(VAULT_DIR);
-    // Faqat PNG fayllarni qaytaramiz, tartib bo'yicha yangilari yuqorida
     return files
       .filter((f) => f.endsWith(".png"))
       .sort((a, b) => b.localeCompare(a))
@@ -76,6 +78,6 @@ export const StorageService = {
       const info = await FileSystem.getInfoAsync(VAULT_DIR + f, { size: true });
       if (info.exists) totalBytes += info.size || 0;
     }
-    return (totalBytes / (1024 * 1024)).toFixed(2); // MB
+    return (totalBytes / (1024 * 1024)).toFixed(2);
   },
 };
